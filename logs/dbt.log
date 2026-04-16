@@ -1,0 +1,68 @@
+[0m11:57:01.943727 [debug] [MainThread]: Got an exception trying to initialize tracking
+
+
+============================== 11:57:02.333457 | 06bae092-ce8b-4eee-b4c5-cee6a2edefb1 ==============================
+[0m11:57:02.333457 [info ] [MainThread]: Running with dbt=1.11.7
+[0m11:57:02.335437 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': 'C:\\Users\\saleh\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'use_colors': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt init airstats', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m11:57:02.397002 [debug] [MainThread]: Starter project path: C:\Users\saleh\OneDrive\Desktop\dbt\dbt-course\.venv\Lib\site-packages\dbt\include\starter_project
+[0m11:57:02.482084 [info ] [MainThread]: 
+Your new dbt project "airstats" was created!
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m11:57:02.483969 [info ] [MainThread]: Setting up your profile.
+[0m12:01:29.607500 [debug] [MainThread]: Snowflake adapter: Setting snowflake.connector to ERROR (file logging only)
+[0m12:01:29.608451 [debug] [MainThread]: Snowflake adapter: Setting botocore to ERROR (file logging only)
+[0m12:01:29.609029 [debug] [MainThread]: Snowflake adapter: Setting boto3 to ERROR (file logging only)
+[0m12:02:41.350469 [debug] [MainThread]: Got an exception trying to initialize tracking
+
+
+============================== 12:02:41.563524 | 73bdefca-12ae-4998-be8b-d497b37a5f98 ==============================
+[0m12:02:41.563524 [info ] [MainThread]: Running with dbt=1.11.7
+[0m12:02:41.564947 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\saleh\\.dbt', 'indirect_selection': 'eager', 'use_colors': 'True', 'invocation_command': 'dbt debug', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m12:02:41.604782 [info ] [MainThread]: dbt version: 1.11.7
+[0m12:02:41.605789 [info ] [MainThread]: python version: 3.13.12
+[0m12:02:41.606868 [info ] [MainThread]: python path: C:\Users\saleh\OneDrive\Desktop\dbt\dbt-course\.venv\Scripts\python.exe
+[0m12:02:41.607723 [info ] [MainThread]: os info: Windows-11-10.0.26200-SP0
+[0m12:02:42.276310 [debug] [MainThread]: Snowflake adapter: Setting snowflake.connector to ERROR (file logging only)
+[0m12:02:42.277122 [debug] [MainThread]: Snowflake adapter: Setting botocore to ERROR (file logging only)
+[0m12:02:42.277660 [debug] [MainThread]: Snowflake adapter: Setting boto3 to ERROR (file logging only)
+[0m12:02:42.424118 [info ] [MainThread]: Using profiles dir at C:\Users\saleh\.dbt
+[0m12:02:42.443192 [info ] [MainThread]: Using profiles.yml file at C:\Users\saleh\.dbt\profiles.yml
+[0m12:02:42.444950 [info ] [MainThread]: Using dbt_project.yml file at C:\Users\saleh\OneDrive\Desktop\AIRSTATS\dbt_project.yml
+[0m12:02:42.446332 [error] [MainThread]: Encountered an error:
+Internal Error
+  Profile should not be None if loading profile completed
+[0m12:02:42.448822 [debug] [MainThread]: Command `dbt debug` failed at 12:02:42.448451 after 1.24 seconds
+[0m12:02:42.449466 [debug] [MainThread]: Flushing usage events
+{"data":{"log_version":3,"version":"=2.0.0-preview.170"},"info":{"category":"","code":"A001","extra":{},"invocation_id":"019d81dd-44ad-73d3-a712-4f9c739fabcf","level":"info","msg":"Running with dbt-fusion=2.0.0-preview.170","name":"MainReportVersion","pid":15452,"thread":"tokio-rt-worker","ts":"2026-04-12T13:24:15.209703Z"}}
+{"data":{"args":{"debug":"false","invocation_command":"C:\\Users\\saleh\\.local\\bin\\dbt.exe license info --json --log-format json","log_format":"json","quiet":"false","write_json":"true"}},"info":{"category":"","code":"A002","extra":{},"invocation_id":"019d81dd-44ad-73d3-a712-4f9c739fabcf","level":"debug","msg":"running dbt-fusion with argumets {\"command\":\"license\",\"vars\":\"{}\",\"limit\":\"10\",\"debug\":false,\"log_format\":\"json\",\"quiet\":false,\"write_json\":true,\"write_catalog\":false}","name":"MainReportArgs","pid":15452,"thread":"tokio-rt-worker","ts":"2026-04-12T13:24:15.211911Z"}}
+{"data":{},"info":{"category":"","code":"","extra":{},"invocation_id":"019d81dd-44ad-73d3-a712-4f9c739fabcf","level":"debug","msg":"No active cloud project configured, skipping remote license","name":"Generic","pid":15452,"thread":"tokio-rt-worker","ts":"2026-04-12T13:24:15.231631Z"}}
+{"data":{"columns":[],"is_inline":true,"node_name":"license_info","output_format":"json","preview":"{\n  \"status\": \"not_found\",\n  \"licensing_enabled\": true\n}","unique_id":"license.info"},"info":{"category":"","code":"Q041","extra":{},"invocation_id":"019d81dd-44ad-73d3-a712-4f9c739fabcf","level":"info","msg":"{\n  \"status\": \"not_found\",\n  \"licensing_enabled\": true\n}","name":"ShowNode","pid":15452,"thread":"tokio-rt-worker","ts":"2026-04-12T13:24:15.234279Z"}}
+{"data":{"completed_at":"2026-04-12T13:24:15.623170Z","elapsed":0.41930851340293884,"success":true},"info":{"category":"","code":"Q039","extra":{},"invocation_id":"019d81dd-44ad-73d3-a712-4f9c739fabcf","level":"info","msg":"\n==================== Execution Summary =====================\nFinished 'license' successfully [419ms]","name":"CommandCompleted","pid":15452,"thread":"tokio-rt-worker","ts":"2026-04-12T13:24:15.625825Z"}}
+{"data":{"log_version":3,"version":"=2.0.0-preview.170"},"info":{"category":"","code":"A001","extra":{},"invocation_id":"019d8cbc-7119-7be2-8c3b-335928dd89a0","level":"info","msg":"Running with dbt-fusion=2.0.0-preview.170","name":"MainReportVersion","pid":13036,"thread":"tokio-rt-worker","ts":"2026-04-14T16:04:13.272544Z"}}
+{"data":{"args":{"debug":"false","invocation_command":"C:\\Users\\saleh\\.local\\bin\\dbt.exe license info --json --log-format json","log_format":"json","quiet":"false","write_json":"true"}},"info":{"category":"","code":"A002","extra":{},"invocation_id":"019d8cbc-7119-7be2-8c3b-335928dd89a0","level":"debug","msg":"running dbt-fusion with argumets {\"command\":\"license\",\"vars\":\"{}\",\"limit\":\"10\",\"debug\":false,\"log_format\":\"json\",\"quiet\":false,\"write_json\":true,\"write_catalog\":false}","name":"MainReportArgs","pid":13036,"thread":"tokio-rt-worker","ts":"2026-04-14T16:04:13.272614Z"}}
+{"data":{},"info":{"category":"","code":"","extra":{},"invocation_id":"019d8cbc-7119-7be2-8c3b-335928dd89a0","level":"debug","msg":"No active cloud project configured, skipping remote license","name":"Generic","pid":13036,"thread":"tokio-rt-worker","ts":"2026-04-14T16:04:13.293448Z"}}
+{"data":{"columns":[],"is_inline":true,"node_name":"license_info","output_format":"json","preview":"{\n  \"status\": \"not_found\",\n  \"licensing_enabled\": true\n}","unique_id":"license.info"},"info":{"category":"","code":"Q041","extra":{},"invocation_id":"019d8cbc-7119-7be2-8c3b-335928dd89a0","level":"info","msg":"{\n  \"status\": \"not_found\",\n  \"licensing_enabled\": true\n}","name":"ShowNode","pid":13036,"thread":"tokio-rt-worker","ts":"2026-04-14T16:04:13.296887Z"}}
+{"data":{"completed_at":"2026-04-14T16:04:13.627042Z","elapsed":0.35913190245628357,"success":true},"info":{"category":"","code":"Q039","extra":{},"invocation_id":"019d8cbc-7119-7be2-8c3b-335928dd89a0","level":"info","msg":"\n==================== Execution Summary =====================\nFinished 'license' successfully [359ms]","name":"CommandCompleted","pid":13036,"thread":"tokio-rt-worker","ts":"2026-04-14T16:04:13.632093Z"}}
+{"data":{"log_version":3,"version":"=2.0.0-preview.170"},"info":{"category":"","code":"A001","extra":{},"invocation_id":"019d8cc5-7f06-7242-be97-37b3e9a842b0","level":"info","msg":"Running with dbt-fusion=2.0.0-preview.170","name":"MainReportVersion","pid":10792,"thread":"tokio-rt-worker","ts":"2026-04-14T16:14:06.704081Z"}}
+{"data":{"args":{"debug":"false","invocation_command":"C:\\Users\\saleh\\.local\\bin\\dbt.exe license info --json --log-format json","log_format":"json","quiet":"false","write_json":"true"}},"info":{"category":"","code":"A002","extra":{},"invocation_id":"019d8cc5-7f06-7242-be97-37b3e9a842b0","level":"debug","msg":"running dbt-fusion with argumets {\"command\":\"license\",\"vars\":\"{}\",\"limit\":\"10\",\"debug\":false,\"log_format\":\"json\",\"quiet\":false,\"write_json\":true,\"write_catalog\":false}","name":"MainReportArgs","pid":10792,"thread":"tokio-rt-worker","ts":"2026-04-14T16:14:06.704143Z"}}
+{"data":{},"info":{"category":"","code":"","extra":{},"invocation_id":"019d8cc5-7f06-7242-be97-37b3e9a842b0","level":"debug","msg":"No active cloud project configured, skipping remote license","name":"Generic","pid":10792,"thread":"tokio-rt-worker","ts":"2026-04-14T16:14:06.736312Z"}}
+{"data":{"columns":[],"is_inline":true,"node_name":"license_info","output_format":"json","preview":"{\n  \"status\": \"not_found\",\n  \"licensing_enabled\": true\n}","unique_id":"license.info"},"info":{"category":"","code":"Q041","extra":{},"invocation_id":"019d8cc5-7f06-7242-be97-37b3e9a842b0","level":"info","msg":"{\n  \"status\": \"not_found\",\n  \"licensing_enabled\": true\n}","name":"ShowNode","pid":10792,"thread":"tokio-rt-worker","ts":"2026-04-14T16:14:06.740263Z"}}
+{"data":{"completed_at":"2026-04-14T16:14:07.107948Z","elapsed":0.4131399989128113,"success":true},"info":{"category":"","code":"Q039","extra":{},"invocation_id":"019d8cc5-7f06-7242-be97-37b3e9a842b0","level":"info","msg":"\n==================== Execution Summary =====================\nFinished 'license' successfully [413ms]","name":"CommandCompleted","pid":10792,"thread":"tokio-rt-worker","ts":"2026-04-14T16:14:07.112406Z"}}
+{"data":{"log_version":3,"version":"=2.0.0-preview.171"},"info":{"category":"","code":"A001","extra":{},"invocation_id":"019d96e4-96dd-7372-b796-4c71eb7e70af","level":"info","msg":"Running with dbt-fusion=2.0.0-preview.171","name":"MainReportVersion","pid":13256,"thread":"tokio-rt-worker","ts":"2026-04-16T15:24:16.635331Z"}}
+{"data":{"args":{"debug":"false","invocation_command":"C:\\Users\\saleh\\.local\\bin\\dbt.exe license info --json --log-format json","log_format":"json","quiet":"false","write_json":"true"}},"info":{"category":"","code":"A002","extra":{},"invocation_id":"019d96e4-96dd-7372-b796-4c71eb7e70af","level":"debug","msg":"running dbt-fusion with argumets {\"command\":\"license\",\"vars\":\"{}\",\"limit\":\"10\",\"debug\":false,\"log_format\":\"json\",\"quiet\":false,\"write_json\":true,\"write_catalog\":false}","name":"MainReportArgs","pid":13256,"thread":"tokio-rt-worker","ts":"2026-04-16T15:24:16.635390Z"}}
+{"data":{},"info":{"category":"","code":"","extra":{},"invocation_id":"019d96e4-96dd-7372-b796-4c71eb7e70af","level":"debug","msg":"No active cloud project configured, skipping remote license","name":"Generic","pid":13256,"thread":"tokio-rt-worker","ts":"2026-04-16T15:24:16.792288Z"}}
+{"data":{"columns":[],"is_inline":true,"node_name":"license_info","output_format":"json","preview":"{\n  \"status\": \"not_found\",\n  \"licensing_enabled\": true\n}","unique_id":"license.info"},"info":{"category":"","code":"Q041","extra":{},"invocation_id":"019d96e4-96dd-7372-b796-4c71eb7e70af","level":"info","msg":"{\n  \"status\": \"not_found\",\n  \"licensing_enabled\": true\n}","name":"ShowNode","pid":13256,"thread":"tokio-rt-worker","ts":"2026-04-16T15:24:16.797369Z"}}
+{"data":{"completed_at":"2026-04-16T15:24:17.303957Z","elapsed":0.7089029550552368,"success":true},"info":{"category":"","code":"Q039","extra":{},"invocation_id":"019d96e4-96dd-7372-b796-4c71eb7e70af","level":"info","msg":"\n==================== Execution Summary =====================\nFinished 'license' successfully [708ms]","name":"CommandCompleted","pid":13256,"thread":"tokio-rt-worker","ts":"2026-04-16T15:24:17.408748Z"}}

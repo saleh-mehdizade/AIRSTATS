@@ -1,0 +1,32 @@
+name: 'airstats'
+version: '1.0.0'
+config-version: 2
+
+profile: 'airstats'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+on-run-start:
+  - >
+    CREATE TABLE IF NOT EXISTS {{ target.schema }}.audit_log (
+      model_name STRING,
+      run_timestamp TIMESTAMP
+    )
+
+models:
+  airstats:
+    src:
+      +materialized: ephemeral
+    dim:
+      +materialized: view
+    mart:
+      +materialized: table

@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "datamate": {
+      "url": "http://localhost:7700/mcp",
+      "type": "http",
+      "updatedAt": "2026-04-16T15:24:26.211Z"
+    }
+  }
+}

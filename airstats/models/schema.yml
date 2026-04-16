@@ -1,0 +1,187 @@
+models:
+  - name: fact_airport_comments
+    description: Provides information on airport and runway comments, including details like comment ID, airport ID, member nickname, and comment content.
+    columns:
+      - name: comment_id
+        description: Unique identifier for each comment in the dataset.
+        data_type: number
+        data_tests:
+          - not_null
+          - unique
+      - name: airport_id
+        description: Identifier for the airport associated with the comment.
+        data_type: number
+        data_tests:
+          - not_null
+          - unique
+      - name: runway_id
+        description: Identifier for the runway associated with the comment.
+        data_type: number
+        data_tests:
+          - not_null
+          - unique
+      - name: comment_date
+        description: The timestamp indicating when the comment was made.
+        data_type: timestamp_ntz
+      - name: member_nickname
+        description: The nickname of the member who posted the comment.
+        data_type: varchar
+      - name: comment_subject
+        description: The subject or title of the comment provided by the member.
+        data_type: varchar
+      - name: comment_body
+        description: The full text content of the comment provided by a member regarding an airport or runway.
+        data_type: varchar
+      - name: comment_length
+        description: The length of the comment body, calculated as the number of characters in the COMMENT_BODY field.
+        data_type: number
+      - name: loaded_at
+        description: The timestamp indicating when the data was loaded into the database.
+        data_type: timestamp_ntz
+  - name: dim_runways
+    description: Provides detailed information about airport runways, including dimensions, surface type, lighting, closure status, and calculated geometry data such as midpoint coordinates.
+    columns:
+      - name: runway_id
+        description: Unique identifier for each runway.
+        data_type: number
+        data_tests:
+          - not_null
+          - unique
+      - name: runway_length_ft
+        description: The total length of the runway measured in feet.
+        data_type: number
+      - name: runway_width_ft
+        description: The width of the runway in feet, representing the physical dimension of the runway's width.
+        data_type: number
+      - name: surface_type
+        description: The type of surface material used for the runway, such as asphalt, concrete, or grass.
+        data_type: varchar
+      - name: is_lighted
+        description: Indicates whether the runway is equipped with lighting for nighttime or low-visibility operations. A value of 1 means it is lighted, and 0 means it is not.
+        data_type: number
+      - name: is_closed
+        description: Indicates whether the runway is closed. A value of 1 represents a closed runway, while 0 represents an open runway.
+        data_type: number
+      - name: le_ident
+        description: The identifier for the low-end (LE) of the runway, typically used for navigation and identification purposes.
+        data_type: varchar
+      - name: le_latitude
+        description: The latitude coordinate of the low-end (LE) of the runway, representing its geographical position.
+        data_type: float
+      - name: le_longitude
+        description: The longitude coordinate of the runway's leading edge, representing its geographic position.
+        data_type: float
+      - name: le_elevation_ft
+        description: The elevation of the runway's leading edge in feet above mean sea level.
+        data_type: number
+      - name: le_heading_deg
+        description: The heading or orientation of the runway's leading edge in degrees, measured clockwise from true north.
+        data_type: float
+      - name: le_displaced_threshold_ft
+        description: The distance in feet by which the threshold of the runway's lower end (LE) is displaced from its actual beginning. This is typically used to account for obstacles or other safety considerations.
+        data_type: number
+      - name: he_ident
+        description: The identifier for the higher end (HE) of the runway, typically a combination of numbers and letters representing the runway's orientation and designation.
+        data_type: varchar
+      - name: he_latitude
+        description: The latitude coordinate of the higher end (HE) of the runway, representing its geographical position.
+        data_type: float
+      - name: he_longitude
+        description: The longitude coordinate of the high-end (HE) of the runway, representing its geographic position.
+        data_type: float
+      - name: he_elevation_ft
+        description: The elevation of the high-end (HE) of the runway in feet above mean sea level.
+        data_type: number
+      - name: he_heading_deg
+        description: The magnetic heading of the high-end (HE) of the runway in degrees, indicating its orientation.
+        data_type: float
+      - name: he_displaced_threshold_ft
+        description: The distance in feet by which the threshold of the high-end (HE) of the runway is displaced from its actual beginning.
+        data_type: number
+      - name: has_complete_geometry
+        description: A boolean flag indicating whether both latitude and longitude values are available for the low-end (LE) and high-end (HE) of the runway, ensuring complete geometric data.
+        data_type: boolean
+      - name: runway_mid_lat
+        description: The calculated latitude of the midpoint of the runway, derived as the average of the latitudes of the low-end (LE) and high-end (HE) of the runway.
+        data_type: float
+      - name: runway_mid_lon
+        description: The calculated midpoint longitude of the runway, derived as the average of the longitude values for the runway's low-end (LE) and high-end (HE) coordinates, if both are available.
+        data_type: float
+  - name: dim_airport
+    description: Provides a dimensional view of airport data, including key attributes like ID, code, type, name, location, and elevation for analytical purposes.
+    columns:
+      - name: airport_id
+        description: A unique identifier for each airport, typically assigned by the database or source system.
+        data_type: number
+        data_tests:
+          - not_null
+          - unique
+      - name: airport_code
+        description: The official code assigned to the airport, often used for identification in flight operations and systems.
+        data_type: varchar
+      - name: airport_type
+        description: The classification of the airport, such as 'small_airport', 'medium_airport', or 'large_airport', indicating its size and operational capacity.
+        data_type: varchar
+      - name: airport_name
+        description: The official name of the airport, typically used for identification and reference.
+        data_type: varchar
+      - name: iso_country
+        description: The ISO 3166-1 alpha-2 code representing the country where the airport is located.
+        data_type: varchar
+      - name: municipality
+        description: The city or town where the airport is situated, providing geographical context.
+        data_type: varchar
+      - name: latitude_deg
+        description: The latitude of the airport in decimal degrees, representing its north-south position on the Earth's surface.
+        data_type: float
+      - name: longitude_deg
+        description: The longitude of the airport in decimal degrees, representing its east-west position on the Earth's surface.
+        data_type: float
+      - name: elevation_ft
+        description: The elevation of the airport above sea level, measured in feet.
+        data_type: number
+  - name: mart_airport_activity
+    description: The 'mart_airport_activity' model provides a comprehensive view of airport activity by aggregating and analyzing user comments on airports. It includes details such as the number of comments, unique commenters, and a diversity ratio that measures the proportion of unique commenters to total comments. This model is designed to help business users understand airport engagement trends, identify active airports, and assess user sentiment through comment data.
+    columns:
+      - name: date_key
+        description: The date when the data was loaded into the system, representing the activity date for airport comments.
+        data_type: date
+      - name: airport_id
+        description: A unique identifier for each airport, used to associate comments and activity with specific airports.
+        data_type: number
+      - name: comment_id
+        description: A unique identifier for each comment made about an airport, allowing for tracking and analysis of individual comments.
+        data_type: number
+      - name: airport_name
+        description: The name of the airport where the activity or comments are being tracked. This helps business users identify the specific airport associated with the data.
+        data_type: varchar
+      - name: country
+        description: The country in which the airport is located. This provides geographical context for the airport activity and helps in regional analysis.
+        data_type: varchar
+      - name: city
+        description: The city where the airport is situated. This allows business users to understand the urban area associated with the airport and its activity.
+        data_type: varchar
+      - name: comment_date
+        description: The date when the comment was posted, providing insight into the timeline of user activity at the airport.
+        data_type: date
+      - name: comment_time
+        description: The specific time when the comment was posted, allowing for analysis of peak activity hours.
+        data_type: time
+      - name: commenter_nickname
+        description: The nickname of the user who posted the comment. If the user did not provide a nickname, it is recorded as 'Anonymous'. This helps identify unique contributors and understand user engagement.
+        data_type: varchar
+      - name: comment_subject
+        description: The title or subject line of a comment made by a user about an airport. This provides a quick summary or highlight of the comment's content.
+        data_type: varchar
+      - name: comment_body
+        description: The detailed text of the comment provided by a user about an airport. This contains the full message or feedback shared by the commenter.
+        data_type: varchar
+      - name: total_comments
+        description: The total number of comments made about an airport on a specific date. This helps gauge the level of engagement or activity for the airport.
+        data_type: number
+      - name: unique_commenters
+        description: The total number of distinct individuals who have left comments for a specific airport on a given date. This metric helps identify the breadth of engagement from different users.
+        data_type: number
+      - name: commenter_diversity_ratio
+        description: A ratio that represents the diversity of commenters for a specific airport on a given date. It is calculated as the number of unique commenters divided by the total number of comments. A higher ratio indicates a more diverse set of individuals contributing comments.
+        data_type: number
